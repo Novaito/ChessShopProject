@@ -1,0 +1,10 @@
+{% extends "Layouts/ChessShopLayout.html.twig" %}
+{% block title %}{{ parent() }}: Bienvenue {% endblock %}
+{% block content %}
+    <h1>Bienvenue sur le site</h1>
+    <p>Bienvenue sur le site de vente de pièces d'échecs</p>
+    <p>Vous êtes :
+        {% include "Layouts/_role_name.html.twig" %}
+
+    </p>
+{% endblock %}
