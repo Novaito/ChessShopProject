@@ -24,7 +24,7 @@ class DataFixtures extends Fixture
          *      |   >>>>    Products    <<<<  |
          *      ==============================
          */
-        $colors[] = [
+        $colors = [
             'White',
             'Black',
         ];
