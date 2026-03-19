@@ -1,0 +1,12 @@
+{% extends "Layouts/BaseLayout.html.twig" %}
+
+{% block title %} ChessShop {% endblock %}
+
+{% block body %}
+    {% include "Layouts/_header.html.twig" %}
+    {% include "Layouts/_menu.html.twig"%}
+
+    {% block content %} {% endblock %}
+
+    {% include "Layouts/_footer.html.twig" %}
+{% endblock %}

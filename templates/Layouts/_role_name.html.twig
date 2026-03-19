@@ -1,0 +1,9 @@
+{% if is_granted('ROLE_SUPER_ADMIN')%}
+Super Admin
+{% elseif is_granted('ROLE_ADMIN') %}
+Admin
+{% elseif is_granted('ROLE_CLIENT') %}
+Client
+{% else %}
+    anonyme
+{% endif %}

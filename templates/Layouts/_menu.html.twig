@@ -1,0 +1,31 @@
+
+<ul>
+
+    {% if is_granted('ROLE_SUPER_ADMIN') %}
+        <p>Menu de l'admin</p>
+        <a href="">Déconnexion</a>
+        <a href="">Acceuil</a>
+        <a href="">profil</a>
+        <a href="">Creer admin</a>
+
+    {% elseif is_granted('ROLE_AUTHENTICATED') %}
+        <p>menu authentifié</p>
+        <a href="">Déconnexion</a>
+        <a href="">Acceuil</a>
+        <a href="">Profil</a>
+        <a href="">Produits</a>
+        <a href="">Panier</a>
+        {% if is_granted('ROLE_ADMIN') %}
+            <a href="">Gerer les utilisateurs</a>
+            <a href="">Ajouter un Produit</a>
+            <a href="">Lien site extérieur</a>
+        {% endif %}
+    {% else %}
+        <p>menu visiteur</p>
+        <a href="/connexion">Connexion</a>
+        <a href="/">Acceuil</a>
+        <a href="/createAccount">Creer un compte</a>
+
+    {% endif %}
+
+</ul>
