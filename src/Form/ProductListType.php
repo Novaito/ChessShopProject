@@ -25,7 +25,7 @@ class ProductListType extends AbstractType
                 'data' => 0
 
             ])
-            ->add('formConcerned',
+            ->add('productId',
             HiddenType::class,
             [
                 'data' => $productId,

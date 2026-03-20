@@ -49,11 +49,17 @@ use Symfony\Component\Routing\Attribute\Route;
                 printf("Formulaire envoyé\n");
 
                 $amountSubmitted = $form->get('modifStock')->getData();
+                $productSubmittedId = $form->get('productId')->getData();
+                if(is_null($productSubmittedId)) {
+
+                printf("ici");
+                }
+                $productSubmitted = $productRepository->find( $productSubmittedId);
 
                 if(is_null($cartItem)){
                     $newCartItem = new Cart();
                     $newCartItem
-                        ->setProduct($product)
+                        ->setProduct($productSubmitted)
                         ->setUser($userRepository->findOneBy(['login' => 'mathieu'])) //TODO adapter avec l'user actuel
                         ->setAmount($amountSubmitted);
                     $em->persist($newCartItem);
@@ -64,7 +70,7 @@ use Symfony\Component\Routing\Attribute\Route;
                     }
                 }
 
-                $product ->setStock($product->getStock() - $amountSubmitted);
+                $productSubmitted ->setStock($productSubmitted->getStock() - $amountSubmitted);
 
                 $em->flush();
 

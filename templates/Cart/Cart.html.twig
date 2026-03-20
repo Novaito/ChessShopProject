@@ -1,0 +1,20 @@
+{% extends "Layouts/ChessShopLayout.html.twig" %}
+{% block title %}{{ parent() }}: Panier {% endblock %}
+{% block content %}
+    <table>
+    <tr>
+        <th scope="col">nom</th>
+        <th scope="col">quantité</th>
+        <th scope="col">prix</th>
+        <th scope="col"></th>
+    </tr>
+    {% for item in items %}
+        <tr>
+            <td>{{ item.product.label }}</td>
+            <td>{{ item.amount }}</td>
+            <td>{{ item.product.unitprice }}</td>
+            <td><button onclick="location.href='/cart/delete/{{ item.product.id }}'">Supprimer</button></td>
+        </tr>
+    {% endfor %}
+    </table>
+{% endblock %}
