@@ -33,7 +33,7 @@ use Symfony\Component\Routing\Attribute\Route;
                 $start = $cartItem->getAmount() * -1;
             }
             $form_values = array();
-            for ($i =$start; $i < $product->getStock(); $i++) {
+            for ($i =$start; $i <= $product->getStock(); $i++) {
                 $form_values[$i] = $i;
             }
 
@@ -46,27 +46,27 @@ use Symfony\Component\Routing\Attribute\Route;
             $form->handleRequest($request);
 
             if($form->isSubmitted() && $form->isValid()) {
-                printf("Formulaire envoyé\n");
-
                 $amountSubmitted = $form->get('modifStock')->getData();
                 $productSubmittedId = $form->get('productId')->getData();
                 if(is_null($productSubmittedId)) {
 
-                printf("ici");
                 }
                 $productSubmitted = $productRepository->find( $productSubmittedId);
 
-                if(is_null($cartItem)){
-                    $newCartItem = new Cart();
-                    $newCartItem
+                //TODO meme chose user
+                $submittedCartItem = $cartRepository->findOneBy(['product' => $productSubmitted, 'user' => $userRepository->findOneBy(['login' => 'mathieu'])]); //TODO changer quand il y aura l'authentification
+
+                if(is_null($submittedCartItem)){
+                    $submittedCartItem = new Cart();
+                    $submittedCartItem
                         ->setProduct($productSubmitted)
                         ->setUser($userRepository->findOneBy(['login' => 'mathieu'])) //TODO adapter avec l'user actuel
                         ->setAmount($amountSubmitted);
-                    $em->persist($newCartItem);
+                    $em->persist($submittedCartItem);
                 }else{
-                    $cartItem->setAmount($cartItem->getAmount() + $amountSubmitted);
-                    if($cartItem->getAmount() <= 0 ){
-                        $em->remove($cartItem);
+                    $submittedCartItem->setAmount($submittedCartItem->getAmount() + $amountSubmitted);
+                    if($submittedCartItem->getAmount() <= 0 ){
+                        $em->remove($submittedCartItem);
                     }
                 }
 

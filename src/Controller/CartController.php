@@ -27,6 +27,25 @@ final class CartController extends AbstractController
         return $this->render('Cart/Cart.html.twig', $args);
     }
 
+    #[Route('/delete/all', name: '_delete_all')]
+    public function deleteAllAction(EntityManagerInterface $em): Response
+    {
+        $cartRepository = $em->getRepository(Cart::class);
+        $userRepository = $em->getRepository(User::class);
+
+        $cartItems = $cartRepository->findBy([ 'user' => $userRepository->findOneBy(['login' => 'mathieu'])]);// TODO bon user
+
+        foreach ($cartItems as $cartItem) {
+
+            $cartItem->getProduct()->setStock($cartItem->getProduct()->getStock() + $cartItem->getAmount());
+            $em->remove($cartItem);
+        }
+        $em->flush();
+
+        return $this->redirect('/cart');
+
+    }
+
     #[Route('/delete/{id}', name: '_delete')]
     public function deleteAction(int $id, EntityManagerInterface $em): Response
     {
@@ -45,4 +64,21 @@ final class CartController extends AbstractController
 
         return $this->redirect("/cart");
     }
+
+    #[Route('/order', name: '_order')]
+    public function orderAction(EntityManagerInterface $em): Response
+    {
+        $cartRepository = $em->getRepository(Cart::class);
+        $userRepository = $em->getRepository(User::class);
+
+        $cartItems = $cartRepository->findBy([ 'user' => $userRepository->findOneBy(['login' => 'mathieu'])]);// TODO bon user
+
+        foreach ($cartItems as $cartItem) {
+            $em->remove($cartItem);
+        }
+        $em->flush();
+
+        return $this->redirect('/cart');
+    }
+
 }
