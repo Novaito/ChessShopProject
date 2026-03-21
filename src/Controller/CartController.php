@@ -11,7 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/cart', name: 'Cart')]
+#[Route('/cart', name: 'cart')]
 final class CartController extends AbstractController
 {
     #[Route('/', name: '')]
