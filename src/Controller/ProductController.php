@@ -6,6 +6,7 @@ use App\Entity\Cart;
 use App\Entity\Product;
 use App\Entity\User;
 use App\Form\ProductListType;
+use App\Form\ProductType;
 use App\Repository\ProductRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,7 +18,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/product', name: 'product')]final class ProductController extends AbstractController
 {
     #[Route('/list', name: '_list')]
-    public function index(EntityManagerInterface $em, Request $request): Response
+    public function listAction(EntityManagerInterface $em, Request $request): Response
     {
         $productRepository = $em->getRepository(Product::class);
         $cartRepository = $em->getRepository(Cart::class);
@@ -87,4 +88,29 @@ use Symfony\Component\Routing\Attribute\Route;
 
         return $this->render("Product/List.html.twig", $args);
     }
+
+    #[Route('/add', name: '_add')]
+    public function addAction(EntityManagerInterface $em, Request $request): Response
+    {
+        $product = new Product();
+        $form = $this->createForm(ProductType::class, $product);
+        $form->add('send', SubmitType::class, ['label'=>'Ajouter']);
+        $form->handleRequest($request);
+
+        if($form->isSubmitted() && $form->isValid()) {
+            $em->persist($product);
+            $em->flush();
+            $this->addFlash('info', 'Produit ajouté avec succès');
+            return $this->redirectToRoute('home');
+        }
+
+        if($form->isSubmitted()){
+            $this->addFlash('info', "formulaire d'ajout incorrect");
+        }
+
+        $args = array("form" => $form->createView());
+
+        return $this->render("Product/Add.html.twig", $args);
+    }
+
 }

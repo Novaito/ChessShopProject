@@ -1,0 +1,20 @@
+{% if app.session.flashBag.has('info') %}
+
+<h3>Messages flash de type "info"</h3>
+<ul>
+    {% for msg in app.session.flashBag.get('info') %}
+        <li>{{ msg }}</li>
+    {% else %}
+        <li>aucun message de type "info"</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+{% if app.session.flashBag.has('error') %}
+<h3>Messages flash de type "error"</h3>
+<ul>
+        {% for msg in app.session.flashBag.get('error') %}
+            <li>{{ msg }}</li>
+        {% endfor %}
+</ul>
+{% endif %}
