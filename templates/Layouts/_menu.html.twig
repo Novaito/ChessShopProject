@@ -18,6 +18,7 @@
 
     {% elseif is_granted('ROLE_USER') %}
         <h1>Menu authentifié</h1>
+        {{ render(controller('App\\Controller\\CartController::nbItemsAction', {})) }}
         <a href="/security/logout">Déconnexion</a>
         <a href="/">Acceuil</a>
         <a href="">Profil</a>

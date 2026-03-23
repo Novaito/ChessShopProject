@@ -84,4 +84,17 @@ final class CartController extends AbstractController
         return $this->redirect('/cart');
     }
 
+    #[Route('/nbitems', name: '_nbitems')]
+    public function nbItemsAction(EntityManagerInterface $em): Response
+    {
+        $cartRepository = $em->getRepository(Cart::class);
+        $cartItems = $cartRepository->findBy([ 'user' => $this->getUser()]);
+        $nbItems = 0;
+        foreach ($cartItems as $cartItem) {
+            $nbItems = $nbItems + $cartItem->getAmount();
+        }
+        $args = array('nbItems' => $nbItems);
+        return $this->render('Cart/_cart_item_number.html.twig', $args);
+    }
+
 }
