@@ -2,8 +2,8 @@
 Super Admin
 {% elseif is_granted('ROLE_ADMIN') %}
 Admin
-{% elseif is_granted('ROLE_CLIENT') %}
+{% elseif is_granted('ROLE_USER') %}
 Client
 {% else %}
-    anonyme
+Anonyme
 {% endif %}

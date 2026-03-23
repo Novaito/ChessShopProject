@@ -2,6 +2,31 @@
 {% block title %}{{ parent() }}: Produits {% endblock %}
 {% block content %}
     <h1>Liste des produits</h1>
+
+    <div>
+        {% for product in productList %}
+            {{ form_start(product.form) }}
+            <div>
+                <h2>{{ product.product.label }}</h2>
+                <h3>{{ product.product.color }}</h3>
+            </div>
+            <div>
+                <h3>{{ product.product.unitprice }}</h3>
+                <p>
+                    {% if {{ product.product.stock }} %}
+                        En Rupture
+                    {% else %}
+                        En Stock
+                    {% endif %}
+                </p>
+                {{ form_widget(product.form.modifStock) }}
+                {{ form_widget(product.form.send) }}
+            </div>
+            {{ form_rest(product.form) }}
+            {{ form_end(product.form) }}
+        {% endfor %}
+    </div>
+
     <table>
         <tr>
             <th scope="col">Nom</th>
@@ -11,6 +36,7 @@
             <th scope="col"></th>
 
         </tr>
+        {#
         {% for product in productsList %}
             {{ form_start(product.form) }}
             <tr>
@@ -23,5 +49,6 @@
             {{ form_rest(product.form) }}
             {{ form_end(product.form) }}
         {% endfor %}
+        #}
     </table>
 {% endblock %}

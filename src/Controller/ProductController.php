@@ -22,12 +22,14 @@ use Symfony\Component\Routing\Attribute\Route;
     {
         $productRepository = $em->getRepository(Product::class);
         $cartRepository = $em->getRepository(Cart::class);
-        $userRepository = $em->getRepository(User::class);
+
+        // Debug
+        dump($this->getUser());
 
         $products = $productRepository->findAll();
         $productAndFormArray = array();
         foreach ($products as $product) {
-            $cartItem = $cartRepository->findOneBy(['product' => $product, 'user' => $userRepository->findOneBy(['login' => 'mathieu'])]); //TODO changer quand il y aura l'authentification
+            $cartItem = $cartRepository->findOneBy(['product' => $product, 'user' => $this->getUser()]);
 
             $start = 0;
             if (!is_null($cartItem)) {
@@ -54,14 +56,13 @@ use Symfony\Component\Routing\Attribute\Route;
                 }
                 $productSubmitted = $productRepository->find( $productSubmittedId);
 
-                //TODO meme chose user
-                $submittedCartItem = $cartRepository->findOneBy(['product' => $productSubmitted, 'user' => $userRepository->findOneBy(['login' => 'mathieu'])]); //TODO changer quand il y aura l'authentification
+                $submittedCartItem = $cartRepository->findOneBy(['product' => $productSubmitted, 'user' => $this->getUser()]);
 
                 if(is_null($submittedCartItem)){
                     $submittedCartItem = new Cart();
                     $submittedCartItem
                         ->setProduct($productSubmitted)
-                        ->setUser($userRepository->findOneBy(['login' => 'mathieu'])) //TODO adapter avec l'user actuel
+                        ->setUser($this->getUser())
                         ->setAmount($amountSubmitted);
                     $em->persist($submittedCartItem);
                 }else{

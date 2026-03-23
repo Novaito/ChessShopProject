@@ -20,7 +20,7 @@ final class CartController extends AbstractController
         $cartRepository = $em->getRepository(Cart::class);
         $userRepository = $em->getRepository(User::class);
 
-        $cartItems = $cartRepository->findBy(['user' => $userRepository->findOneBy(['login' => 'mathieu'])] ); //TODO bon user
+        $cartItems = $cartRepository->findBy(['user' => $this->getUser()] );
 
         $args = array('items' => $cartItems);
 
@@ -33,7 +33,7 @@ final class CartController extends AbstractController
         $cartRepository = $em->getRepository(Cart::class);
         $userRepository = $em->getRepository(User::class);
 
-        $cartItems = $cartRepository->findBy([ 'user' => $userRepository->findOneBy(['login' => 'mathieu'])]);// TODO bon user
+        $cartItems = $cartRepository->findBy([ 'user' => $this->getUser()]);
 
         foreach ($cartItems as $cartItem) {
 
@@ -55,7 +55,7 @@ final class CartController extends AbstractController
 
         $product = $productRepository->find($id);
         $cartItem = $cartRepository->findOneBy(['product'=>$product,
-            'user' => $userRepository->findOneBy(['login' => 'mathieu'])]); //TODO bon user
+            'user' => $this->getUser()]);
         $product->setStock($product->getStock() + $cartItem->getAmount());
 
         $em->remove($cartItem);
@@ -69,9 +69,8 @@ final class CartController extends AbstractController
     public function orderAction(EntityManagerInterface $em): Response
     {
         $cartRepository = $em->getRepository(Cart::class);
-        $userRepository = $em->getRepository(User::class);
 
-        $cartItems = $cartRepository->findBy([ 'user' => $userRepository->findOneBy(['login' => 'mathieu'])]);// TODO bon user
+        $cartItems = $cartRepository->findBy([ 'user' => $this->getUser()]);
 
         foreach ($cartItems as $cartItem) {
             $em->remove($cartItem);
