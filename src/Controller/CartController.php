@@ -18,11 +18,15 @@ final class CartController extends AbstractController
     public function cartAction(EntityManagerInterface $em): Response
     {
         $cartRepository = $em->getRepository(Cart::class);
-        $userRepository = $em->getRepository(User::class);
+        $price = 0;
 
         $cartItems = $cartRepository->findBy(['user' => $this->getUser()] );
 
-        $args = array('items' => $cartItems);
+        foreach ($cartItems as $cartItem) {
+            $price = $price + ($cartItem->getProduct()->getUnitPrice() * $cartItem->getAmount());
+        }
+
+        $args = array('items' => $cartItems, 'price' => $price);
 
         return $this->render('Cart/Cart.html.twig', $args);
     }

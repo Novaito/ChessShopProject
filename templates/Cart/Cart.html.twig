@@ -1,14 +1,6 @@
 {% extends "Layouts/ChessShopLayout.html.twig" %}
 {% block title %}{{ parent() }}: Panier {% endblock %}
 {% block content %}
-    {#
-    <div>
-        {% item in items %}
-            <div>
-                <h3>{{ item.product.label }}</h3>
-            </div>
-    </div>
-    #}
 
     <div>
     <table>
@@ -28,7 +20,9 @@
     {% endfor %}
     </table>
     </div>
-
+    <div>
+        <p>Prix total: {{ price }}</p>
+    </div>
     <div>
         <button onclick="location.href='/cart/delete/all/'">Vider</button>
         <button onclick="location.href='/cart/order/'">Commander</button>

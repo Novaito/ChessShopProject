@@ -1,6 +1,10 @@
 {% extends "Layouts/BaseLayout.html.twig" %}
 
 {% block title %} ChessShop {% endblock %}
+{% block style %}
+        {{ parent() }}
+    <link rel="stylesheet" href="{{ asset("style/ChessShopStyle.css") }}">
+{% endblock %}
 
 {% block body %}
     {% include "Layouts/_header.html.twig" %}
