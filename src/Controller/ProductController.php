@@ -9,6 +9,7 @@ use App\Form\ProductListType;
 use App\Form\ProductType;
 use App\Repository\ProductRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
@@ -23,17 +24,23 @@ use Symfony\Component\Routing\Attribute\Route;
         $productRepository = $em->getRepository(Product::class);
         $cartRepository = $em->getRepository(Cart::class);
 
-        // Debug
-        dump($this->getUser());
 
-        $products = $productRepository->findAll();
+        $query =
+            $em->createQuery("
+            SELECT p, c.amount 
+            FROM App\Entity\Product p 
+            LEFT JOIN App\Entity\Cart c WITH p = c.product AND c.user = :user")
+            //WHERE c.user = :user OR c.user IS NULL")
+        ->setParameter('user', $this->getUser());
+        $queryRes = $query->getResult();
         $productAndFormArray = array();
-        foreach ($products as $product) {
-            $cartItem = $cartRepository->findOneBy(['product' => $product, 'user' => $this->getUser()]);
-
+        foreach ($queryRes as $line) {
+            //$cartItem = $cartRepository->findOneBy(['product' => $product, 'user' => $this->getUser()]);
+            $product = $line[0];
+            $amountInCarts = $line['amount'];
             $start = 0;
-            if (!is_null($cartItem)) {
-                $start = $cartItem->getAmount() * -1;
+            if (!is_null($amountInCarts)) {
+                $start = $amountInCarts * -1;
             }
             $form_values = array();
             for ($i =$start; $i <= $product->getStock(); $i++) {
