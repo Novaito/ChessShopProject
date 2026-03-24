@@ -7,7 +7,7 @@
             <a href="/security/logout">Déconnexion</a>
         </li>
         <li>
-            <a href="/">Acceuil</a>
+            <a href="/">Accueil</a>
         </li>
         <li>
             <a href="">profil</a>
@@ -20,14 +20,14 @@
         <h1>Menu authentifié</h1>
         {{ render(controller('App\\Controller\\CartController::nbItemsAction', {})) }}
         <a href="/security/logout">Déconnexion</a>
-        <a href="/">Acceuil</a>
+        <a href="/">Accueil</a>
         <a href="">Profil</a>
         <a href="/product/list">Produits</a>
         <a href="/cart">Panier</a>
         {% if is_granted('ROLE_ADMIN') %}
-            <a href="">Gerer les utilisateurs</a>
+            <a href="/admin/add">Gérer les utilisateurs</a>
             <a href="/product/add">Ajouter un Produit</a>
-            <a href="">Lien site extérieur</a>
+            <a href="https://fr.wikipedia.org/wiki/Mass_Effect">Lien site extérieur</a>
         {% endif %}
     {% else %}
         <h1>Menu visiteur</h1>
@@ -35,10 +35,10 @@
             <a href="/security/login">Connexion</a>
         </li>
         <li>
-            <a href="/">Acceuil</a>
+            <a href="/">Accueil</a>
         </li>
         <li>
-            <a href="/createAccount">Creer un compte</a>
+            <a href="/security/create_account">Créer un compte</a>
         </li>
 
     {% endif %}
