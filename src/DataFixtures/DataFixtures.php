@@ -107,6 +107,7 @@ class DataFixtures extends Fixture
             -> setRoles(['ROLE_SUPER_ADMIN'])
             -> setFirstname('Master')
             -> setLastname('Granted')
+            -> setBirthDate(new \DateTime("05/22/1990"))
             -> setCountry($country2);
         $hashedPassword = $this->passwordHasher->hashPassword($user1, 'nimdas');
         $user1->setPassword($hashedPassword);
@@ -118,6 +119,7 @@ class DataFixtures extends Fixture
             -> setRoles(['ROLE_ADMIN'])
             -> setFirstName('Gilles')
             -> setLastName('Subrenat')
+            -> setBirthDate(new \DateTime("09/12/1986"))
             -> setCountry($country1);
         $hashedPassword = $this->passwordHasher->hashPassword($user2, 'sellig');
         $user2->setPassword($hashedPassword);
@@ -129,6 +131,7 @@ class DataFixtures extends Fixture
             -> setRoles(['ROLE_USER'])
             -> setFirstName('Rita')
             -> setLastName('Zrour')
+            -> setBirthDate(new \DateTime("02/29/1991"))
             -> setCountry($country3);
         $hashedPassword = $this->passwordHasher->hashPassword($user3, 'atir');
         $user3->setPassword($hashedPassword);
@@ -140,6 +143,7 @@ class DataFixtures extends Fixture
             -> setRoles(['ROLE_USER'])
             -> setFirstName('Mathieu')
             -> setLastName('Chartier')
+            -> setBirthDate(new \DateTime("10/02/1995"))
             -> setCountry($country1);
         $hashedPassword = $this->passwordHasher->hashPassword($user4, 'ueihtam');
         $user4->setPassword($hashedPassword);

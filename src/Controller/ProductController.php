@@ -4,12 +4,9 @@ namespace App\Controller;
 
 use App\Entity\Cart;
 use App\Entity\Product;
-use App\Entity\User;
 use App\Form\ProductListType;
 use App\Form\ProductType;
-use App\Repository\ProductRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\QueryBuilder;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;

@@ -18,6 +18,7 @@ class AccountCreationType extends AbstractType
             ->add('password')
             ->add('firstname')
             ->add('lastname')
+            ->add('birthDate')
             ->add('country', EntityType::class, [
                 'class' => Country::class,
                 'choice_label' => 'name',

@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Cart;
 use App\Entity\User;
 use App\Form\AccountCreationType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -11,6 +12,7 @@ use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 #[Route(path:'/security', name: 'security')]
@@ -59,4 +61,35 @@ class SecurityController extends AbstractController
         $args = array("form" => $form->createView());
         return $this->render('security/create_account.html.twig', $args);
     }
+
+    #[Route(path: '/delete/user/{id}', name: '_delete_user')]
+    #[IsGranted('ROLE_ADMIN')]
+    public function deleteAccountAction(int $id, EntityManagerInterface $em, Request $request): Response {
+
+        $userRepository = $em->getRepository(User::class);
+        $user = $userRepository->find($id);
+
+        if($user == $this->getUser() ||  in_array('ROLE_SUPER_ADMIN', $user->getRoles())){
+            $this->addFlash('info', 'Impossible de suppprimer cet utilisateur');
+            return $this->redirectToRoute('home');
+        }
+
+        $cartRepository = $em->getRepository(Cart::class);
+        $userRepository = $em->getRepository(User::class);
+
+        $cartItems = $cartRepository->findBy([ 'user' => $userRepository->find($id)]);
+
+        foreach ($cartItems as $cartItem) {
+
+            $cartItem->getProduct()->setStock($cartItem->getProduct()->getStock() + $cartItem->getAmount());
+            $em->remove($cartItem);
+        }
+
+        $em->remove($user);
+        $em->flush();
+
+        return $this->redirectToRoute("admin_manage_users");
+
+    }
+
 }

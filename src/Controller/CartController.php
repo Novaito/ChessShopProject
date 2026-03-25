@@ -10,6 +10,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/cart', name: 'cart')]
 final class CartController extends AbstractController
@@ -35,7 +36,6 @@ final class CartController extends AbstractController
     public function deleteAllAction(EntityManagerInterface $em): Response
     {
         $cartRepository = $em->getRepository(Cart::class);
-        $userRepository = $em->getRepository(User::class);
 
         $cartItems = $cartRepository->findBy([ 'user' => $this->getUser()]);
 

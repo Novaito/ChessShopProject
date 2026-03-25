@@ -1,0 +1,33 @@
+{% extends "Layouts/ChessShopLayout.html.twig" %}
+{% block title %}{{ parent() }}{% endblock %}
+{% block content %}
+    <table>
+        <tr>
+            <th>Login</th>
+            <th>Mot de passe (hashé)</th>
+            <th>Prénom</th>
+            <th>Nom</th>
+            <th>Naissance</th>
+            <th>Status</th>
+            <th>Pays</th>
+        </tr>
+
+        {% for userWithBtn in usersWithBtn %}
+            <tr>
+                <td>{{ userWithBtn.user.login }}</td>
+                <td>{{ userWithBtn.user.password }}</td>
+                <td>{{ userWithBtn.user.firstName }}</td>
+                <td>{{ userWithBtn.user.lastName }}</td>
+                <td></td> //TODO ajouter la naissance
+                <td>{{ userWithBtn.user.roles[0] }}</td>
+                <td>{{ userWithBtn.user.country.name }}</td>
+                <td>
+                    {% if userWithBtn.btn %}
+                        <button onclick="location.href='/security/delete/user/{{ userWithBtn.user.id }}'">Supprimer</button>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+
+    </table>
+{% endblock %}

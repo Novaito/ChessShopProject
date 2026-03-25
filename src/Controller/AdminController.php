@@ -49,4 +49,28 @@ final class AdminController extends AbstractController
 
         return $this->render('Admin/Add.html.twig', $args);
     }
+
+    #[Route('/manage/users', name: '_manage_users')]
+    public function manageUsersAction(EntityManagerInterface $em, Request $request): Response
+    {
+        $userRepository = $em->getRepository(User::class);
+
+        $users = $userRepository->findAll();
+
+        $userWithBtn = array();
+
+        foreach ($users as $user) {
+            if($user == $this->getUser() || in_array('ROLE_SUPER_ADMIN', $user->getRoles())) {
+               $userWithBtn[] =  ['user' => $user, 'btn'=> false];
+            }else{
+                $userWithBtn[] =  ['user' => $user, 'btn'=> true];
+            }
+        }
+
+        $args = array('usersWithBtn' => $userWithBtn);
+
+        return $this->render("Admin/ManageUsers.html.twig", $args);
+
+    }
+
 }
