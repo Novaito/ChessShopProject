@@ -3,24 +3,16 @@
 
     {% if is_granted('ROLE_SUPER_ADMIN') %}
         <h1>Menu de l'admin</h1>
-        <li>
-            <a href="/security/logout">Déconnexion</a>
-        </li>
-        <li>
-            <a href="/">Accueil</a>
-        </li>
-        <li>
-            <a href="">profil</a>
-        </li>
-        <li>
-            <a href="/admin/add">Creer admin</a>
-        </li>
+        <a href="/security/logout">Déconnexion</a>
+        <a href="/">Accueil</a>
+        <a href="/profile">profil</a>
+        <a href="/admin/add">Creer admin</a>
 
     {% elseif is_granted('ROLE_USER') %}
         <h1>Menu authentifié</h1>
         <a href="/security/logout">Déconnexion</a>
         <a href="/">Accueil</a>
-        <a href="">Profil</a>
+        <a href="/profile">Profil</a>
         <a href="/product/list">Produits</a>
         <a href="/cart">Panier</a>
         {% if is_granted('ROLE_ADMIN') %}
@@ -30,16 +22,9 @@
         {% endif %}
     {% else %}
         <h1>Menu visiteur</h1>
-        <li>
-            <a href="/security/login">Connexion</a>
-        </li>
-        <li>
-            <a href="/">Accueil</a>
-        </li>
-        <li>
-            <a href="/security/create_account">Créer un compte</a>
-        </li>
-
+        <a href="/security/login">Connexion</a>
+        <a href="/">Accueil</a>
+        <a href="/security/create_account">Créer un compte</a>
     {% endif %}
 
 </ul>
