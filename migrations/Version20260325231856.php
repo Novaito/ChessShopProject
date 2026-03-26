@@ -24,7 +24,10 @@ final class Version20260325231856 extends AbstractMigration
         $this->addSql('CREATE INDEX IDX_5C520061DD7ADDD ON rel_asso_products_countries (id_product)');
         $this->addSql('CREATE INDEX IDX_5C5200618DEE6016 ON rel_asso_products_countries (id_country)');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_5C520061DD7ADDD8DEE6016 ON rel_asso_products_countries (id_product, id_country)');
-        $this->addSql('ALTER TABLE Users ADD COLUMN birth_date DATE NOT NULL');
+        // Modif à la main car la migration d'un not null ne peut pas fonctionner à cause du champs vide pour chaque ligne
+        $this->addSql('DROP TABLE Users');
+        // Ajout du champ >> birth_date not null <<
+        $this->addSql('CREATE TABLE Users (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, login VARCHAR(180) NOT NULL, roles CLOB NOT NULL, password VARCHAR(255) NOT NULL, firstname VARCHAR(50) NOT NULL, lastname VARCHAR(100) NOT NULL, birth_date DATE NOT NULL, id_country INTEGER DEFAULT NULL, CONSTRAINT FK_D5428AED8DEE6016 FOREIGN KEY (id_country) REFERENCES Countries (id) NOT DEFERRABLE INITIALLY IMMEDIATE)');
     }
 
     public function down(Schema $schema): void
