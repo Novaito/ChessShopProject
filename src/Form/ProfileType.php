@@ -7,6 +7,7 @@ use App\Entity\User;
 
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -46,6 +47,7 @@ class ProfileType extends AbstractType
                     'value' => $options['data']->getLastname(),
                 ]
             ])
+            ->add('birthDate')
             ->add('country', EntityType::class, [
                 'class' => Country::class,
                 'choice_label' => 'name',

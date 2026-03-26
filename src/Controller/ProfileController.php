@@ -36,7 +36,7 @@ final class ProfileController extends AbstractController
         }
 
         $args = array("form" => $form->createView());
-        return $this->render('profile/profile.html.twig', $args);
+        return $this->render('Profile/profile.html.twig', $args);
     }
 
     private function isSuperAdmin(User $user): bool {
