@@ -2,26 +2,23 @@
 <ul>
 
     {% if is_granted('ROLE_SUPER_ADMIN') %}
-        <h1>Menu de l'admin</h1>
         <a href="/security/logout">Déconnexion</a>
         <a href="/">Accueil</a>
         <a href="/profile">profil</a>
         <a href="/admin/add">Creer admin</a>
 
     {% elseif is_granted('ROLE_USER') %}
-        <h1>Menu authentifié</h1>
         <a href="/security/logout">Déconnexion</a>
         <a href="/">Accueil</a>
         <a href="/profile">Profil</a>
         <a href="/product/list">Produits</a>
         <a href="/cart">Panier</a>
         {% if is_granted('ROLE_ADMIN') %}
-            <a href="/admin/add">Gérer les utilisateurs</a>
+            <a href="/admin/manage/users">Gérer les utilisateurs</a>
             <a href="/product/add">Ajouter un Produit</a>
             <a href="https://fr.wikipedia.org/wiki/Mass_Effect">Lien site extérieur</a>
         {% endif %}
     {% else %}
-        <h1>Menu visiteur</h1>
         <a href="/security/login">Connexion</a>
         <a href="/">Accueil</a>
         <a href="/security/create_account">Créer un compte</a>
