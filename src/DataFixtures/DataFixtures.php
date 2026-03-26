@@ -3,6 +3,7 @@
 namespace App\DataFixtures;
 
 use App\Entity\Product;
+use App\Entity\ProductCountry;
 use App\Entity\User;
 use App\Entity\Country;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -96,6 +97,28 @@ class DataFixtures extends Fixture
             ->setName('England')
             ->setCode('en');
         $manager->persist($country3);
+
+        /*       =====================================
+         *      |   >>>>    ProductCountry    <<<<   |
+         *      ======================================
+         */
+        $productCountry1 = new ProductCountry();
+        $productCountry1
+            ->setCountry($country1)
+            ->setProduct($product1);
+        $productCountry2 = new ProductCountry();
+        $productCountry2
+            ->setCountry($country2)
+            ->setProduct($product1);
+        $productCountry3 = new ProductCountry();
+        $productCountry3
+            ->setCountry($country2)
+            ->setProduct($product3);
+
+        $manager->persist($productCountry1);
+        $manager->persist($productCountry2);
+        $manager->persist($productCountry3);
+
 
         /*       ============================
          *      |   >>>>    Users    <<<<   |

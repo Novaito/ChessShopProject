@@ -6,6 +6,7 @@ use App\Entity\Country;
 use App\Entity\User;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -15,7 +16,7 @@ class AccountCreationType extends AbstractType
     {
         $builder
             ->add('login')
-            ->add('password')
+            ->add('password', PasswordType::class)
             ->add('firstname')
             ->add('lastname')
             ->add('birthDate')

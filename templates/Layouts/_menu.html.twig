@@ -8,6 +8,7 @@
         <a href="/admin/add">Creer admin</a>
 
     {% elseif is_granted('ROLE_USER') %}
+        {{ render(controller('App\\Controller\\CartController::nbItemsAction', {})) }}
         <a href="/security/logout">Déconnexion</a>
         <a href="/">Accueil</a>
         <a href="/profile">Profil</a>

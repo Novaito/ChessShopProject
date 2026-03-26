@@ -46,12 +46,20 @@ class SecurityController extends AbstractController
         $form->add('send', SubmitType::class, ['label'=>'Créer mon compte']);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $user->setRoles(['ROLE_USER']);
-            $user->setPassword($passwordHasher->hashPassword($user, $user->getPassword()));
-            $em->persist($user);
-            $em->flush();
-            $this->addFlash('info', 'Compte créé avec succès');
-            return $this->redirectToRoute('home');
+
+            if($user->getPassword() == $user->getLogin()){
+                $this->addFlash('info', 'Le mot de passe doit être différent du login');
+            }else if(strlen($user->getPassword()) < 3 || strlen($user->getPassword()) > 30){
+                $this->addFlash('info', 'Le mot de passe doit faire entre 3 et 30 caractères');
+            }else{
+                $user->setRoles(['ROLE_USER']);
+                $user->setPassword($passwordHasher->hashPassword($user, $user->getPassword()));
+                $em->persist($user);
+                $em->flush();
+                $this->addFlash('info', 'Compte créé avec succès');
+                return $this->redirectToRoute('home');
+            }
+
         }
 
         if ($form->isSubmitted()) {

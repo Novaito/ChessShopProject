@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\ProductRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'Products')]
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
@@ -18,9 +19,11 @@ class Product
     private ?string $label = null;
 
     #[ORM\Column]
+    #[Assert\PositiveOrZero]
     private ?float $unitPrice = null;
 
     #[ORM\Column]
+    #[Assert\PositiveOrZero]
     private ?int $stock = null;
 
     #[ORM\Column(length: 100)]

@@ -10,11 +10,13 @@ use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/admin', name: 'admin')]
 final class AdminController extends AbstractController
 {
     #[Route('/add', name: '_add')]
+    #[IsGranted('ROLE_SUPER_ADMIN')]
     public function addAction(EntityManagerInterface $em, Request $request): Response
     {
         $usersRepository = $em->getRepository(User::class);
@@ -51,6 +53,7 @@ final class AdminController extends AbstractController
     }
 
     #[Route('/manage/users', name: '_manage_users')]
+    #[IsGranted('ROLE_ADMIN')]
     public function manageUsersAction(EntityManagerInterface $em, Request $request): Response
     {
         $userRepository = $em->getRepository(User::class);

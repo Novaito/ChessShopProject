@@ -18,7 +18,7 @@
                 <td>{{ userWithBtn.user.password }}</td>
                 <td>{{ userWithBtn.user.firstName }}</td>
                 <td>{{ userWithBtn.user.lastName }}</td>
-                <td></td> //TODO ajouter la naissance
+                <td>{{ userWithBtn.user.birthDate|date('d-m-Y') }}</td>
                 <td>{{ userWithBtn.user.roles[0] }}</td>
                 <td>{{ userWithBtn.user.country.name }}</td>
                 <td>

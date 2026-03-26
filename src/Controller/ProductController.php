@@ -12,10 +12,12 @@ use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/product', name: 'product')]final class ProductController extends AbstractController
 {
     #[Route('/list', name: '_list')]
+    #[IsGranted('ROLE_USER')]
     public function listAction(EntityManagerInterface $em, Request $request): Response
     {
         $productRepository = $em->getRepository(Product::class);
@@ -95,6 +97,7 @@ use Symfony\Component\Routing\Attribute\Route;
     }
 
     #[Route('/add', name: '_add')]
+    #[IsGranted('ROLE_ADMIN')]
     public function addAction(EntityManagerInterface $em, Request $request): Response
     {
         $product = new Product();

@@ -16,6 +16,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class CartController extends AbstractController
 {
     #[Route('/', name: '')]
+    #[IsGranted('ROLE_USER')]
     public function cartAction(EntityManagerInterface $em): Response
     {
         $cartRepository = $em->getRepository(Cart::class);
@@ -33,6 +34,7 @@ final class CartController extends AbstractController
     }
 
     #[Route('/delete/all', name: '_delete_all')]
+    #[IsGranted('ROLE_USER')]
     public function deleteAllAction(EntityManagerInterface $em): Response
     {
         $cartRepository = $em->getRepository(Cart::class);
@@ -51,6 +53,7 @@ final class CartController extends AbstractController
     }
 
     #[Route('/delete/{id}', name: '_delete')]
+    #[IsGranted('ROLE_USER')]
     public function deleteAction(int $id, EntityManagerInterface $em): Response
     {
         $cartRepository = $em->getRepository(Cart::class);
@@ -70,6 +73,7 @@ final class CartController extends AbstractController
     }
 
     #[Route('/order', name: '_order')]
+    #[IsGranted('ROLE_USER')]
     public function orderAction(EntityManagerInterface $em): Response
     {
         $cartRepository = $em->getRepository(Cart::class);
@@ -85,6 +89,7 @@ final class CartController extends AbstractController
     }
 
     #[Route('/nbitems', name: '_nbitems')]
+    #[IsGranted('ROLE_USER')]
     public function nbItemsAction(EntityManagerInterface $em): Response
     {
         $cartRepository = $em->getRepository(Cart::class);
