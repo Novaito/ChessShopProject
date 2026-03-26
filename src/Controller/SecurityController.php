@@ -27,7 +27,7 @@ class SecurityController extends AbstractController
         // last username entered by the user
         $lastUsername = $authenticationUtils->getLastUsername();
 
-        return $this->render('security/login.html.twig', [
+        return $this->render('Security/login.html.twig', [
             'last_username' => $lastUsername,
             'error' => $error,
         ]);
@@ -59,7 +59,7 @@ class SecurityController extends AbstractController
         }
 
         $args = array("form" => $form->createView());
-        return $this->render('security/create_account.html.twig', $args);
+        return $this->render('Security/create_account.html.twig', $args);
     }
 
     #[Route(path: '/delete/user/{id}', name: '_delete_user')]
